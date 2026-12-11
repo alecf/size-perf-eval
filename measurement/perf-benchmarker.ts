@@ -61,7 +61,7 @@ export async function benchmarkBundle(
       execTimeMs: avgTimeMs,
       iterations,
     };
-  } catch (error) {
+  } catch {
     // If we can't benchmark (e.g., React not available), return -1
     return {
       execTimeMs: -1,

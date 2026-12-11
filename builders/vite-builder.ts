@@ -1,7 +1,7 @@
 import { build, type InlineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { dirname, join, resolve } from "node:path";
-import { readFileSync, statSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { readFileSync, statSync } from "node:fs";
 import { gzipSync, brotliCompressSync } from "node:zlib";
 import type { BuildConfig, BuildResult, SizeMetrics } from "../shared/types.js";
 import { BaseBuilder } from "./base-builder.js";
@@ -50,8 +50,8 @@ export class ViteBuilder extends BaseBuilder {
       };
 
       // Add terser-specific options if using terser
-      if (config.minify && config.minifier === "terser") {
-        viteConfig.build!.terserOptions = {
+      if (config.minify && config.minifier === "terser" && viteConfig.build) {
+        viteConfig.build.terserOptions = {
           compress: {
             passes: 2,
             pure_funcs: ["console.log", "console.debug"],

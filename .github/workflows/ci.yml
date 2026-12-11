@@ -23,13 +23,24 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-          cache: npm
+          node-version: 26
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
 
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
 
-      # The project defines no lint or test scripts yet; the type check is the
-      # only automated check. Add lint/test steps here when those scripts exist.
+      - name: Lint
+        run: bun run lint
+
+      # The project defines no test script yet. Add a test step here when it exists.
       - name: Type check
-        run: npx tsc --noEmit
+        run: bun run typecheck
