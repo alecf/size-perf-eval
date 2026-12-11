@@ -277,10 +277,10 @@ Full experiment results are in `results/reports/summary.json`.
 
 To run experiments:
 ```bash
-npm run experiment:all -- --verbose
+bun run experiment:all -- --verbose
 ```
 
 To run a specific category:
 ```bash
-npm run experiment:category -- --category=loops
+bun run experiment:category -- --category=loops
 ```
