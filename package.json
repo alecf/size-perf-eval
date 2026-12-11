@@ -10,9 +10,11 @@
     "experiment:all": "node --import tsx runner/experiment-runner.ts --all",
     "experiment:single": "node --import tsx runner/experiment-runner.ts --single",
     "experiment:category": "node --import tsx runner/experiment-runner.ts --category",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint --error-on-warnings"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@swc/core": "^1.16.22",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
