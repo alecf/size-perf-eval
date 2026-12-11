@@ -3,7 +3,7 @@
 import { program } from "commander";
 import { glob } from "glob";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { join, dirname, resolve, basename } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import chalk from "chalk";
 import {
   ExperimentConfigSchema,
@@ -14,7 +14,7 @@ import {
   type ResultsSummary,
 } from "../shared/types.js";
 import { getAllBuilders, type BaseBuilder } from "../builders/index.js";
-import { formatSizeMetrics, formatBytes } from "../measurement/index.js";
+import { formatBytes } from "../measurement/index.js";
 
 const PROJECT_ROOT = resolve(dirname(import.meta.url.replace("file://", "")), "..");
 const EXPERIMENTS_DIR = join(PROJECT_ROOT, "experiments");
@@ -84,7 +84,8 @@ async function runExperiment(
     };
 
     for (const builder of builders) {
-      variantResult.builds[builder.name] = {};
+      const builderBuilds: VariantResult["builds"][string] = {};
+      variantResult.builds[builder.name] = builderBuilds;
 
       for (const buildConfig of DEFAULT_BUILD_CONFIGS) {
         if (options.config && buildConfig.name !== options.config) {
@@ -104,7 +105,7 @@ async function runExperiment(
 
         const result = await builder.build(variantPath, outputDir, buildConfig);
 
-        variantResult.builds[builder.name]![buildConfig.name] = {
+        builderBuilds[buildConfig.name] = {
           size: result.size,
           buildTimeMs: result.buildTimeMs,
           ...(result.errors && { errors: result.errors }),
@@ -165,8 +166,9 @@ async function run(options: RunOptions): Promise<void> {
   }
 
   // Filter by category or single
-  if (options.single) {
-    experimentDirs = experimentDirs.filter((d) => d.includes(options.single!));
+  const { single } = options;
+  if (single) {
+    experimentDirs = experimentDirs.filter((d) => d.includes(single));
   } else if (options.category) {
     experimentDirs = experimentDirs.filter((d) => d.includes(`/${options.category}/`));
   }

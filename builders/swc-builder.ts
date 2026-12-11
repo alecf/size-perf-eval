@@ -1,6 +1,6 @@
 import { transformSync, minifySync } from "@swc/core";
-import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { gzipSync, brotliCompressSync } from "node:zlib";
 import type { BuildConfig, BuildResult, SizeMetrics } from "../shared/types.js";
 import { BaseBuilder } from "./base-builder.js";
